@@ -1,84 +1,108 @@
-<footer>
-  <div class="footer-content">
+<footer class="footer">
 
-    <div class="footer-logo">
-      <img src="/logo.svg" alt="Kjolernes Univers logo" />
-    </div>
+  <h2 class="mobile-title">
+    BLIV EN DEL AF VORES UNIVERS
+  </h2>
 
-    <div class="footer-links">
+  <div class="footer-logo">
+    <img src="/logo.svg" alt="Kjolernes Univers" />
+  </div>
 
-      <div>
-        <h3>OM OS</h3>
-        <a href="#">Vores Historie</a>
-        <a href="#">Vores Koncept</a>
-        <a href="#">Lejebetingelser</a>
+  <div class="footer-links">
+
+    <details class="customer-service">
+      <summary>KUNDESERVICE</summary>
+      <div class="links">
+        <a href="/kontakt">Kontakt os</a>
+        <a href="/levering">Levering & returnering</a>
+        <a href="/stoerrelsesguide">Størrelsesguide</a>
+        <a href="/faq">FAQ</a>
       </div>
+    </details>
 
-      <div>
-        <h3>KUNDESERVICE</h3>
-        <a href="#">Kontakt os</a>
-        <a href="#">Levering & returnering</a>
-        <a href="#">Størrelsesguide</a>
-        <a href="#">FAQ</a>
+    <details class="social">
+      <summary>SOCIAL</summary>
+      <div class="links">
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://www.tiktok.com/">Tiktok</a>
+        <a href="https://www.pinterest.com/">Pinterest</a>
       </div>
+    </details>
 
-      <div>
-        <h3>SOCIAL</h3>
-        <a href="#">Instagram</a>
-        <a href="#">Tiktok</a>
-        <a href="#">Pinterest</a>
+    <details class="about">
+      <summary>OM OS</summary>
+      <div class="links">
+        <a href="/om-os">Vores Historie</a>
+        <a href="/koncept">Vores Koncept</a>
+        <a href="/lejebetingelser">Lejebetingelser</a>
       </div>
+    </details>
 
-    </div>
+  </div>
 
-    <div class="newsletter">
-      <h3>BLIV EN DEL AF VORES UNIVERS</h3>
+  <div class="newsletter">
+    <label for="footer-email">
+      BLIV EN DEL AF VORES UNIVERS
+    </label>
 
-      <form>
-        <input type="email" placeholder="Din email" 
-          aria-label="Din email" required />
-        <button type="submit">TILMELD</button>
-      </form>
-    </div>
-
+    <form>
+      <input 
+        id="footer-email"
+        type="email"
+        placeholder="Din email"
+        required
+      />
+      <button type="submit">TILMELD</button>
+    </form>
   </div>
 
   <div class="footer-bottom">
     <p>© 2026 Kjolernesunivers</p>
-    <a href="#">Vilkår og betingelser</a>
+    <a href="/vilkaar">Vilkår og betingelser</a>
   </div>
+
 </footer>
 
 <style>
-  footer {
-    background-color: #ffffff;
+
+  .footer {
+    background-color: white;
+    color: #171717;
+    padding: 45px 7%;
     font-family: "Red Hat Display", sans-serif;
     font-weight: 400;
+
+    display: flex;
+    flex-direction: column;
   }
 
-  .footer-content {
-    display: grid;
-    grid-template-columns: 1fr;
+  /* Overskrift */
+
+  .mobile-title {
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(18px, 4.7vw, 36px);
+    font-weight: 400;
+    text-align: center;
+    margin: 0 0 35px;
+    order: 1;
   }
 
-  /* Newsletter */
+  /* Nyhedsbrev */
 
   .newsletter {
-    grid-row: 1;
-    padding: 60px 25px;
-    border-bottom: 1px solid #777;
+    order: 2;
+    margin: 0 3% 30px;
   }
 
-  .newsletter h3 {
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 1.5px;
-    margin-bottom: 15px;
+  .newsletter label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 20px;
   }
 
   .newsletter form {
     display: flex;
-    border-bottom: 1px solid #797254;
+    border-bottom: 1px solid #8c8360;
   }
 
   .newsletter input {
@@ -86,158 +110,254 @@
     min-width: 0;
     border: none;
     background-color: transparent;
+    padding: 10px 0;
     font-family: inherit;
-    font-size: 12px;
-    padding: 12px 0;
+    font-size: 14px;
+  }
+
+  .newsletter input::placeholder {
+    color: #a0a0a0;
   }
 
   .newsletter button {
-    background-color: #555039;
+    background-color: #514d35;
     color: white;
-    border: none;
-    padding: 12px 25px;
+    border: 1px solid #514d35;
+    padding: 10px 22px;
     font-family: inherit;
     font-weight: 400;
     font-size: 12px;
     cursor: pointer;
+    transition: 0.3s ease;
   }
 
-  /* Footer links */
+  .newsletter button:hover {
+    background-color: transparent;
+    color: #514d35;
+  }
+
+  /* Dropdown menu */
 
   .footer-links {
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: 1fr 1.5fr 1fr;
-    gap: 15px;
-    padding: 60px 25px;
-    border-bottom: 1px solid #777;
+    order: 3;
   }
 
-  .footer-links h3 {
-    font-size: 10px;
+  .footer-links details {
+    border-bottom: 1px solid #aaa;
+    padding: 20px 0;
+  }
+
+  .footer-links summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    font-size: 20px;
     font-weight: 400;
-    margin-bottom: 15px;
+    cursor: pointer;
   }
 
-  .footer-links a {
+  .footer-links summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Pil */
+
+  .footer-links summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid black;
+    border-bottom: 1.5px solid black;
+    transform: rotate(45deg);
+    margin-right: 15px;
+    transition: 0.3s ease;
+  }
+
+  .footer-links details[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .links {
+    padding-top: 15px;
+  }
+
+  .links a {
     display: block;
-    font-size: 10px;
+    color: #171717;
     text-decoration: none;
-    color: #222;
-    margin-bottom: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .links a:hover {
+    color: #8c8360;
   }
 
   /* Logo */
 
   .footer-logo {
-    grid-row: 3;
-    padding: 60px 30px;
-    border-bottom: 1px solid #777;
+    order: 4;
     display: flex;
     justify-content: center;
+    padding: 25px 0 10px;
   }
 
   .footer-logo img {
-    width: 80%;
-    max-width: 400px;
+    width: 48%;
+    max-width: 280px;
     height: auto;
   }
 
-  /* Bottom of footer */
+  /* Copyright */
 
   .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 20px 25px;
-    font-size: 10px;
-    color: #999;
+    display: none;
   }
 
-  .footer-bottom p {
-    margin: 0;
-  }
 
-  .footer-bottom a {
-    color: #999;
-    text-decoration: none;
-  }
-
-  .footer-links a:hover,
-  .footer-bottom a:hover {
-    text-decoration: underline;
-  }
-
-  /* Desktop */
+  /* DESKTOP */
 
   @media (min-width: 768px) {
-    .footer-content {
-      
-  grid-template-columns: 1fr 1fr;
-  gap: 40px 150px;
-  padding: 70px 5% 20px;
-  align-items: center;
 
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 8%;
+      padding: 40px 4% 15px;
+      align-items: center;
     }
+
+    .mobile-title {
+      display: none;
+    }
+
+    /* Logo til venstre */
 
     .footer-logo {
       grid-column: 1;
       grid-row: 1 / 3;
-      border: none;
       padding: 0;
     }
 
     .footer-logo img {
-      width: 100%;
-      max-width: 650px;
+      width: 90%;
+      max-width: 450px;
     }
+
+    /* Links til højre */
 
     .footer-links {
       grid-column: 2;
       grid-row: 1;
+
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 0.7fr;
+      gap: 20px;
+      padding-top: 20px;
+    }
+
+    .footer-links details {
       border: none;
       padding: 0;
-      gap: 30px;
-      max-width: 650px;
-      align-self: end;
     }
 
-    .footer-links h3 {
-      font-size: 16px;
-      margin-bottom: 20px;
+    .footer-links summary {
+      font-size: 12px;
+      cursor: default;
+      pointer-events: none;
     }
 
-    .footer-links a {
-      font-size: 16px;
-      margin-bottom: 12px;
+    .footer-links summary::after {
+      display: none;
     }
+
+    .footer-links details::details-content {
+      content-visibility: visible;
+      display: block;
+    }
+
+    .footer-links .links {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .links a {
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    /* Rækkefølge på desktop */
+
+    .about {
+      order: 1;
+    }
+
+    .customer-service {
+      order: 2;
+    }
+
+    .social {
+      order: 3;
+    }
+
+    /* Nyhedsbrev */
 
     .newsletter {
       grid-column: 2;
       grid-row: 2;
-      border: none;
-      padding: 0;
-      width: 100%;
-      max-width: 600px;
-      align-self: start;
+      margin: 30px 0;
+      width: 85%;
     }
 
-    .newsletter h3 {
-      font-size: 12px;
+    .newsletter label {
+      font-size: 10px;
+      letter-spacing: 1px;
     }
 
     .newsletter input {
-      font-size: 16px;
+      font-size: 12px;
     }
 
-    .newsletter button {
-      font-size: 16px;
-      padding: 18px 40px;
-    }
+    /* Copyright */
 
     .footer-bottom {
-      font-size: 14px;
-      padding: 20px 5% 35px;
+      grid-column: 1 / 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      font-size: 10px;
+      color: #999;
     }
+
+    .footer-bottom a {
+      color: #999;
+      text-decoration: none;
+    }
+
   }
+
 </style>
+
+<script>
+
+  const desktop = window.matchMedia("(min-width: 768px)");
+  const dropdowns = document.querySelectorAll(".footer-links details");
+
+  function updateFooter() {
+    dropdowns.forEach((dropdown) => {
+      if (desktop.matches) {
+        dropdown.setAttribute("open", "");
+      } else {
+        dropdown.removeAttribute("open");
+      }
+    });
+  }
+
+  updateFooter();
+
+  desktop.addEventListener("change", updateFooter);
+
+</script>
