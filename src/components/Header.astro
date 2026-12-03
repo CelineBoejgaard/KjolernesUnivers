@@ -1,0 +1,272 @@
+<header>
+  <div class="header-content">
+
+    <button class="menu-button" aria-label="Åbn menu"
+      aria-expanded="false" aria-controls="dropdown">
+
+      <span class="menu-text">MENU</span>
+
+      <span class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+
+    </button>
+
+    <a href="/" class="brand">
+      KJOLERNESUNIVERS
+    </a>
+
+    <div class="header-icons">
+  <img src="/headericons.svg" alt="Profil, favoritter og indkøbskurv" />
+</div>
+
+  </div>
+
+  <!-- Dropdown menu -->
+
+  <div class="dropdown" id="dropdown">
+
+    <nav class="menu-links">
+      <a href="/shop">SHOP</a>
+      <a href="/dressfinder">DRESS FINDER</a>
+      <a href="/proevning">PRØVNING</a>
+      <a href="/kontakt">KONTAKT</a>
+      <a href="/om-os">OM OS</a>
+    </nav>
+
+    <div class="menu-images">
+      <img src="/menu1.webp" alt="Pige i blå kjole" />
+      <img src="/menu2.webp" alt="To piger i festkjoler" />
+      <img src="/menu3.webp" alt="Illustration af to piger" />
+    </div>
+
+  </div>
+</header>
+<style>
+  header {
+    background-color: white;
+    color: #171717;
+    position: relative;
+    z-index: 100;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 7%;
+  }
+
+  /* Brand name */
+
+  .brand {
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(18px, 5vw, 32px);
+    font-weight: 400;
+    text-decoration: none;
+    color: #171717;
+    order: 1;
+  }
+
+  /* Menu button */
+
+  .menu-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    order: 2;
+  }
+
+  .menu-text {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 1.5px;
+    background-color: #171717;
+    border-radius: 2px;
+  }
+
+  /* Icons */
+
+  .header-icons {
+    display: none;
+  }
+
+  /* Dropdown menu */
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    border-top: 1px solid #171717;
+    border-bottom: 1px solid #171717;
+    box-sizing: border-box;
+    padding: 35px 7%;
+  }
+
+  .dropdown.open {
+    display: grid;
+  }
+
+  .menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .menu-links a {
+    font-family: "Bodoni Moda", serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #171717;
+    text-decoration: none;
+  }
+
+  .menu-links a:hover {
+    color: #797254;
+  }
+
+  .menu-images {
+    display: none;
+  }
+  header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: transparent;
+  color: white;
+  z-index: 100;
+}
+
+.brand {
+  color: white;
+}
+
+.menu-button {
+  color: white;
+}
+
+.hamburger span {
+  background-color: white;
+}
+
+.header-icons img {
+  filter: brightness(0) invert(1);
+}
+
+.header-content {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+  /* Desktop */
+
+  @media (min-width: 768px) {
+
+    .header-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      padding: 22px 5%;
+      border-bottom: 1px solid #171717;
+    }
+
+    .brand {
+      order: 2;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .menu-button {
+      order: 1;
+      justify-self: start;
+    }
+
+    .menu-text {
+      display: block;
+      font-family: "Red Hat Display", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+  .header-icons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  order: 3;
+}
+
+.header-icons img {
+  width: 130px;
+  height: auto;
+}
+
+    /* Desktop dropdown */
+
+    .dropdown {
+      grid-template-columns: 2fr 3fr;
+      gap: 40px;
+      padding: 28px 3.5%;
+      border-top: none;
+    }
+
+    .menu-links {
+      justify-content: center;
+      gap: 35px;
+    }
+
+    .menu-links a {
+      font-size: 24px;
+    }
+
+    .menu-images {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .menu-images img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .menu-images img:last-child {
+      object-fit: contain;
+    }
+  }
+</style>
+<script>
+  const menuButton = document.querySelector(".menu-button");
+  const dropdown = document.querySelector(".dropdown");
+
+  menuButton.addEventListener("click", function () {
+    dropdown.classList.toggle("open");
+
+    const isOpen = dropdown.classList.contains("open");
+
+    menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Luk menu" : "Åbn menu"
+    );
+  });
+</script>

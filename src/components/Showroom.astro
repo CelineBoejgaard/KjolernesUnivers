@@ -1,0 +1,126 @@
+<section class="showroom">
+
+  <div class="showroom-text">
+    <h2>Showroom</h2>
+
+    <p>
+      Prøv kjolerne i vores showroom i København efter aftale.
+      Book et tidspunkt, og oplev kjolen, før du beslutter dig.
+    </p>
+
+    <a href="/proevning" class="showroom-button">
+      BOOK PRØVNING
+    </a>
+  </div>
+
+  <div class="showroom-image">
+    <img src="/Showroom.webp" alt="Vores showroom i København" />
+
+    <div class="showroom-address">
+      <span>KØBENHAVN</span>
+      <span>Ny Vestergade 9, 1471 København K</span>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .showroom {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: white;
+    padding: 40px 0;
+    gap: 40px;
+  }
+
+  .showroom-text {
+    text-align: center;
+    padding: 30px 25px;
+  }
+
+  .showroom-text h2 {
+    font-family: "Bodoni Moda", serif;
+    font-size: 38px;
+    font-weight: 400;
+    margin: 0 0 20px;
+  }
+
+  .showroom-text p {
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #555;
+    max-width: 550px;
+    margin: 0 auto 35px;
+  }
+
+  .showroom-button {
+    display: inline-block;
+    background-color: #555039;
+    color: white;
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 18px 50px;
+    border-radius: 2px;
+  }
+
+  .showroom-button:hover {
+    background-color: #797254;
+  }
+
+  .showroom-image img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+
+  .showroom-address {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: #999;
+    padding: 15px 10px;
+  }
+
+  /* Desktop */
+
+  @media (min-width: 768px) {
+
+    .showroom {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding: 50px 0 20px;
+    }
+
+    .showroom-text {
+      padding: 40px;
+    }
+
+    .showroom-text h2 {
+      font-size: 52px;
+    }
+
+    .showroom-text p {
+      font-size: 21px;
+      margin-bottom: 50px;
+    }
+
+    .showroom-button {
+      font-size: 16px;
+      padding: 20px 70px;
+    }
+
+    .showroom-address {
+      font-size: 14px;
+      padding: 18px 10px 0 0;
+    }
+  }
+</style>

@@ -1,0 +1,361 @@
+<section class="dress-carousel">
+
+  <!-- Kjole 1 -->
+
+  <div class="dress-slide active">
+
+    <div class="dress-image">
+      <img src="/dress1.webp" alt="Romeo Blue Maxi Dress" />
+    </div>
+
+    <div class="dress-info">
+      <p class="dress-brand">Ance Gria</p>
+
+      <h2>Romeo Blue Maxi Dress</h2>
+
+      <p class="dress-price">Fra 600,00 DKK</p>
+
+      <p class="dress-description">
+        Romeo Blue Maxi Dress fra Ance Gria er en elegant maxikjole i en drømmende lyseblå nuance. Med sine tynde stropper, fine draperinger og lette, bølgende silhuet skaber kjolen et feminint og sofistikeret udtryk. Den perfekte kjole til sommerens bryllupper, gallaer og særlige anledninger, hvor du ønsker at gøre lidt ekstra ud af dig selv. Style den med enkle smykker og elegante hæle for et tidløst look.
+      </p>
+
+      <button class="favorite-button">
+        TILFØJ TIL FAVORITTER
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- Kjole 2 -->
+
+  <div class="dress-slide">
+
+    <div class="dress-image">
+      <img src="/dress2.webp" alt="The Lila in Blue Hydrangea Maxi Dress" />
+    </div>
+
+    <div class="dress-info">
+      <p class="dress-brand">Réalisation Par</p>
+
+      <h2>The Lila in Blue Hydrangea Maxi Dress</h2>
+
+      <p class="dress-price">Fra 440,00 DKK</p>
+
+      <p class="dress-description">
+        The Lila in Blue Hydrangea fra Réalisation Par er en romantisk maxikjole med et smukt blomsterprint i blå og grønne nuancer. Med sin figursyede silhuet, feminine halsudskæring og fine, korte ærmer har kjolen et elegant og tidløst udtryk med et strejf af vintage. Et oplagt valg til sommerens bryllupper, havefester og romantiske middage. Style den med enkle smykker og fine sandaler for et ubesværet, sofistikeret look.
+      </p>
+
+      <button class="favorite-button">
+        TILFØJ TIL FAVORITTER
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- Kjole 3 -->
+
+  <div class="dress-slide">
+
+    <div class="dress-image">
+      <img src="/dress3.webp" alt="The Elena Buttermilk Linen Maxi Dress" />
+    </div>
+
+    <div class="dress-info">
+      <p class="dress-brand">Dissh</p>
+
+      <h2>The Elena Buttermilk Linen Maxi Dress</h2>
+
+      <p class="dress-price">Fra 440,00 DKK</p>
+
+      <p class="dress-description">
+        The Elena Buttermilk Linen Maxi Dress fra Dissh er en tidløs maxikjole, der kombinerer minimalistisk design med feminine detaljer. Den tætsiddende sorte overdel, de tynde stropper og det luftige, cremefarvede skørt skaber en elegant kontrast og en smuk silhuet. Kjolen er ideel til sommerfester, ferier og lange middage under åben himmel. Style den med gyldne smykker og enkle sandaler for et afslappet, eksklusivt look.
+      </p>
+
+      <button class="favorite-button">
+        TILFØJ TIL FAVORITTER
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- Pile -->
+
+  <div class="carousel-arrows">
+
+    <button id="previous-dress" aria-label="Forrige kjole" disabled>
+      <span class="arrow-left"></span>
+    </button>
+
+    <button id="next-dress" aria-label="Næste kjole">
+      <span class="arrow-right"></span>
+    </button>
+
+  </div>
+
+</section>
+
+<style>
+  .dress-carousel {
+    background-color: white;
+    padding: 40px 6%;
+    color: #171717;
+  }
+
+  /* Show and hide dresses */
+
+  .dress-slide {
+    display: none;
+  }
+
+  .dress-slide.active {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  /* Dress image */
+
+  .dress-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .dress-image img {
+    width: 100%;
+    max-width: 280px;
+    height: 400px;
+    object-fit: contain;
+  }
+
+  /* Product information */
+
+  .dress-info {
+    padding: 10px 15px;
+  }
+
+  .dress-brand {
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    margin-bottom: 15px;
+  }
+
+  .dress-info h2 {
+    font-family: "Bodoni Moda", serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 20px;
+  }
+
+  .dress-price {
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .dress-description {
+    font-family: "Bodoni Moda", serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 30px 0;
+  }
+
+  /* Favorite button */
+
+  .favorite-button {
+    background-color: #8c8360;
+    color: white;
+    border: none;
+    border-radius: 2px;
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 20px 30px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .favorite-button:hover {
+    background-color: #555039;
+  }
+
+  .favorite-button.selected {
+    background-color: #3d3c20;
+  }
+
+  /* Navigation arrows */
+
+  .carousel-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin-top: 40px;
+  }
+
+  .carousel-arrows button {
+    background: none;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+  }
+
+  .arrow-left,
+  .arrow-right {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-top: 2px solid #171717;
+    border-right: 2px solid #171717;
+  }
+
+  .arrow-left {
+    transform: rotate(-135deg);
+  }
+
+  .arrow-right {
+    transform: rotate(45deg);
+  }
+
+  .carousel-arrows button:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+
+  /* Desktop */
+
+  @media (min-width: 768px) {
+
+    .dress-carousel {
+      padding: 50px 10%;
+    }
+
+    .dress-slide.active {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .dress-image img {
+      width: 100%;
+      max-width: 350px;
+      height: 650px;
+    }
+
+    .dress-info {
+      max-width: 430px;
+      padding: 0;
+    }
+
+    .dress-info h2 {
+      font-size: 36px;
+    }
+
+    .dress-description {
+      font-size: 17px;
+      margin: 45px 0;
+    }
+
+    .favorite-button {
+      width: auto;
+      font-size: 16px;
+      padding: 22px 45px;
+    }
+
+    .carousel-arrows {
+      gap: 220px;
+      margin-top: 25px;
+    }
+
+  }
+</style>
+
+<script>
+
+  const dresses = document.querySelectorAll(".dress-slide");
+
+  const nextButton = document.querySelector("#next-dress");
+  const previousButton = document.querySelector("#previous-dress");
+
+  let currentDress = 0;
+
+
+  // Show the selected dress
+
+  function showDress() {
+
+    dresses.forEach((dress) => {
+      dress.classList.remove("active");
+    });
+
+    dresses[currentDress].classList.add("active");
+
+
+    // Disable arrows at the beginning and end
+
+    previousButton.disabled = currentDress === 0;
+
+    nextButton.disabled = currentDress === dresses.length - 1;
+
+  }
+
+
+  // Next dress
+
+  nextButton.addEventListener("click", () => {
+
+    if (currentDress < dresses.length - 1) {
+      currentDress++;
+      showDress();
+    }
+
+  });
+
+
+  // Previous dress
+
+  previousButton.addEventListener("click", () => {
+
+    if (currentDress > 0) {
+      currentDress--;
+      showDress();
+    }
+
+  });
+
+
+  // Favorite buttons
+
+  const favoriteButtons = document.querySelectorAll(".favorite-button");
+
+  favoriteButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      button.classList.toggle("selected");
+
+      if (button.classList.contains("selected")) {
+
+        button.textContent = "TILFØJET TIL FAVORITTER";
+
+      } else {
+
+        button.textContent = "TILFØJ TIL FAVORITTER";
+
+      }
+
+    });
+
+  });
+
+
+  showDress();
+
+</script>
