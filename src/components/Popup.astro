@@ -1,101 +1,123 @@
 <dialog id="school-popup">
-
   <h2>Et studieprojekt</h2>
 
   <p>
     Denne hjemmeside er udarbejdet som en del af et
-    studieprojekt på multimediedesignuddannelsen
-    og er ikke Kjolernes Univers' officielle hjemmeside.
+    studieprojekt på multimediedesignuddannelsen.
+    Indtast adgangskoden for at se hjemmesiden.
   </p>
 
-  <button id="close-popup">
-    SE HJEMMESIDEN
-  </button>
+  <form id="password-form">
+    <input
+      type="password"
+      id="password"
+      placeholder="Indtast adgangskode"
+      aria-label="Adgangskode"
+      required
+    />
 
+    <p id="error-message" hidden>
+      Forkert adgangskode. Prøv igen.
+    </p>
+
+    <button type="submit">
+      SE HJEMMESIDEN
+    </button>
+  </form>
 </dialog>
+
 <style>
   #school-popup {
     width: 85%;
-    max-width: 450px;
-    box-sizing: border-box;
-    background-color: white;
-    color: #171717;
+    max-width: 500px;
+    padding: 45px 30px;
     border: none;
-    padding: 35px 25px;
+    background-color: #fff;
     text-align: center;
+    box-sizing: border-box;
   }
 
-  #school-popup::backdrop {
-    background-color: rgba(0, 0, 0, 0.5);
-  }
+ #school-popup::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
 
-  #school-popup h2 {
+  h2 {
     font-family: "Bodoni Moda", serif;
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 400;
-    margin: 0 0 20px;
+    margin-bottom: 20px;
   }
 
-  #school-popup p {
+  p {
     font-family: "Red Hat Display", sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.7;
-    color: #555;
-    margin-bottom: 30px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
   }
 
-  #close-popup {
-    background-color: #555039;
-    color: white;
-    border: none;
-    font-family: "Red Hat Display", sans-serif;
-    font-size: 12px;
-    letter-spacing: 1px;
-    padding: 18px 30px;
+  input {
     width: 100%;
+    padding: 15px;
+    border: 1px solid #8b8260;
+    background: transparent;
+    font-size: 14px;
+    text-align: center;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+  }
+
+  button {
+    width: 100%;
+    padding: 16px;
+    background-color: #8b8260;
+    color: white;
+    border: 1px solid #8b8260;
+    font-family: "Red Hat Display", sans-serif;
+    letter-spacing: 1px;
     cursor: pointer;
+    transition: 0.3s;
   }
 
-  #close-popup:hover {
-    background-color: #797254;
+  button:hover {
+    background-color: transparent;
+    color: #171717;
+    border-color: #171717;
   }
 
-  /* Desktop */
-
-  @media (min-width: 768px) {
-    #school-popup {
-      padding: 50px;
-    }
-
-    #school-popup h2 {
-      font-size: 42px;
-    }
-
-    #school-popup p {
-      font-size: 16px;
-    }
-
-    #close-popup {
-      font-size: 14px;
-    }
+  #error-message {
+    color: #521025;
+    font-size: 13px;
   }
 </style>
 
 <script>
-  const popup = document.querySelector("dialog");
-  const closeButton = document.querySelector("#close-popup");
+  const popup = document.querySelector<HTMLDialogElement>("#school-popup");
+  const form = document.querySelector<HTMLFormElement>("#password-form");
+  const password = document.querySelector<HTMLInputElement>("#password");
+  const errorMessage = document.querySelector<HTMLElement>("#error-message");
 
-  // Show popup when entering the website
+  if (popup && form && password && errorMessage) {
+    if (!sessionStorage.getItem("accessGranted")) {
+      popup.showModal();
+    }
 
-  if (!sessionStorage.getItem("popupSeen")) {
-    popup.showModal();
+    popup.addEventListener("cancel", (event) => {
+      event.preventDefault();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (password.value === "1111") {
+        sessionStorage.setItem("accessGranted", "true");
+        popup.close();
+      } else {
+        errorMessage.hidden = false;
+        password.value = "";
+        password.focus();
+      }
+    });
   }
-
-  // Close popup when clicking the button
-
-  closeButton.addEventListener("click", () => {
-    popup.close();
-    sessionStorage.setItem("popupSeen", "true");
-  });
 </script>
